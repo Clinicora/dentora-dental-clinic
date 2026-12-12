@@ -101,7 +101,7 @@ function Photo({ image, alt, className = '', eager = false }: { image: string; a
   const [failed, setFailed] = useState(false)
   return failed
     ? <div role="img" aria-label={t(alt)} className={`grid place-items-center bg-mist p-5 text-center text-sm text-blue ${className}`}><span>{t('Photo unavailable')}</span></div>
-    : <img src={`${import.meta.env.BASE_URL}dentora/${image}.webp`} alt={t(alt)} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" onError={() => setFailed(true)} className={`object-cover ${className}`} />
+    : <img src={`${import.meta.env.BASE_URL}dentora/${image}.webp?v=2`} alt={t(alt)} loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} decoding="async" onError={() => setFailed(true)} className={`object-cover ${className}`} />
 }
 
 function Logo({ light = false }: { light?: boolean }) {
